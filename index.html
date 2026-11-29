@@ -1,274 +1,355 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2026 九合一選舉開票結果｜22 縣市長當選名單・3D 互動地圖・小遊戲 | sectools.tw</title>
-<meta name="description" content="2026 九合一地方選舉開票結果一次看：22 縣市長得票數、得票率、投票率 3D 互動地圖、六都結果、議員席次，還有投票率猜猜看與縣市地圖挑戰小遊戲。由 sectools.tw 製作。">
-<meta name="keywords" content="2026九合一,2026地方選舉,選舉結果,開票結果,縣市長當選名單,六都,投票率,sectools.tw">
-<meta name="theme-color" content="#0e0d11">
+<title>2026 九合一選舉結果｜22 縣市長當選名單、得票率、投票率一次看</title>
+<meta name="description" content="2026 九合一地方選舉開票結果整理：22 縣市長得票數與得票率、六都市長、各縣市投票率、差距最小的選區、縣市議員席次，附互動地圖、常見問題與選舉小知識。正式結果以中央選舉委員會公告為準。">
 <link rel="canonical" href="https://stwater20.github.io/2026-Taiwan-Local-Elections/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://stwater20.github.io/2026-Taiwan-Local-Elections/">
+<link rel="alternate" hreflang="en" href="https://stwater20.github.io/2026-Taiwan-Local-Elections/en/">
+<meta name="theme-color" content="#f7f3ec">
 <meta property="og:type" content="website">
-<meta property="og:title" content="2026 九合一開票夜 · 3D 互動地圖 + 小遊戲">
-<meta property="og:description" content="22 縣市長結果、投票率 3D 地圖、議員席次，還能玩投票率猜猜看。by sectools.tw">
+<meta property="og:site_name" content="2026 九合一開票結果">
+<meta property="og:title" content="2026 九合一選舉結果｜22 縣市長、投票率、互動地圖">
+<meta property="og:description" content="22 縣市長得票率、六都結果、投票率排行與差距最小的選區，一頁看懂。">
 <meta property="og:image" content="https://stwater20.github.io/2026-Taiwan-Local-Elections/og.png">
 <meta property="og:url" content="https://stwater20.github.io/2026-Taiwan-Local-Elections/">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0d11'/%3E%3Cpath d='M18 33l9 9 19-21' stroke='%23e04a30' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Dataset","name":"2026 台灣九合一地方選舉 縣市長開票結果（非官方整理）","description":"22 縣市長候選人得票數、得票率與投票率。正式結果以中選會公告為準。","temporalCoverage":"2026-11-28","creator":{"@type":"Organization","name":"sectools.tw","url":"https://sectools.tw"},"isAccessibleForFree":true}
-</script>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261129192309">
+<script src="js/theme.js?v=20261129192309"></script>
+<!-- BUILD:jsonld -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "2026 九合一開票結果", "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/", "inLanguage": "zh-Hant-TW", "publisher": {"@type": "Organization", "name": "sectools.tw", "url": "https://sectools.tw/"}}, {"@type": "Dataset", "name": "2026 台灣九合一地方選舉 縣市長開票結果（非官方整理）", "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/", "description": "22 縣市長候選人得票數、得票率與投票率。正式結果以中央選舉委員會公告為準。", "temporalCoverage": "2026-11-28", "spatialCoverage": "Taiwan", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "sectools.tw", "url": "https://sectools.tw/"}, "dateModified": "2026-11-29"}, {"@type": "ItemList", "name": "2026 縣市長選舉結果", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/keelung/", "name": "2026 基隆市長選舉結果"}, {"@type": "ListItem", "position": 2, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/taipei/", "name": "2026 台北市長選舉結果"}, {"@type": "ListItem", "position": 3, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/new-taipei/", "name": "2026 新北市長選舉結果"}, {"@type": "ListItem", "position": 4, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/taoyuan/", "name": "2026 桃園市長選舉結果"}, {"@type": "ListItem", "position": 5, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/hsinchu-city/", "name": "2026 新竹市長選舉結果"}, {"@type": "ListItem", "position": 6, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/hsinchu-county/", "name": "2026 新竹縣長選舉結果"}, {"@type": "ListItem", "position": 7, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/miaoli/", "name": "2026 苗栗縣長選舉結果"}, {"@type": "ListItem", "position": 8, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/taichung/", "name": "2026 台中市長選舉結果"}, {"@type": "ListItem", "position": 9, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/changhua/", "name": "2026 彰化縣長選舉結果"}, {"@type": "ListItem", "position": 10, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/nantou/", "name": "2026 南投縣長選舉結果"}, {"@type": "ListItem", "position": 11, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/yunlin/", "name": "2026 雲林縣長選舉結果"}, {"@type": "ListItem", "position": 12, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/chiayi-city/", "name": "2026 嘉義市長選舉結果"}, {"@type": "ListItem", "position": 13, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/chiayi-county/", "name": "2026 嘉義縣長選舉結果"}, {"@type": "ListItem", "position": 14, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/tainan/", "name": "2026 台南市長選舉結果"}, {"@type": "ListItem", "position": 15, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/kaohsiung/", "name": "2026 高雄市長選舉結果"}, {"@type": "ListItem", "position": 16, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/pingtung/", "name": "2026 屏東縣長選舉結果"}, {"@type": "ListItem", "position": 17, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/yilan/", "name": "2026 宜蘭縣長選舉結果"}, {"@type": "ListItem", "position": 18, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/hualien/", "name": "2026 花蓮縣長選舉結果"}, {"@type": "ListItem", "position": 19, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/taitung/", "name": "2026 台東縣長選舉結果"}, {"@type": "ListItem", "position": 20, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/penghu/", "name": "2026 澎湖縣長選舉結果"}, {"@type": "ListItem", "position": 21, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/kinmen/", "name": "2026 金門縣長選舉結果"}, {"@type": "ListItem", "position": 22, "url": "https://stwater20.github.io/2026-Taiwan-Local-Elections/lienchiang/", "name": "2026 連江縣長選舉結果"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026 九合一選舉是哪一天？", "acceptedAnswer": {"@type": "Answer", "text": "2026 年地方公職人員選舉（九合一）於 2026 年 11 月 28 日（星期六）投票，投票時間為上午 8 時至下午 4 時，投票結束後各投票所當場開票。"}}, {"@type": "Question", "name": "正式當選名單什麼時候公告？", "acceptedAnswer": {"@type": "Answer", "text": "依中央選舉委員會作業時程，當選人名單預計於 2026-12-04 審定公告。本站數字為開票當晚之統計整理，一切以中選會公告為準。"}}, {"@type": "Question", "name": "22 縣市長各政黨拿下幾席？", "acceptedAnswer": {"@type": "Answer", "text": "依開票統計，中國國民黨 11 席、民主進步黨 10 席、無黨籍 1 席、台灣民眾黨 0 席。2022 年則為國民黨 14 席、民進黨 5 席、無黨籍 2 席、民眾黨 1 席。雲林縣、花蓮縣差距極小，結果仍可能變動。"}}, {"@type": "Question", "name": "六都市長是誰？", "acceptedAnswer": {"@type": "Answer", "text": "依開票統計：台北市蔣萬安（國民黨）、新北市李四川（國民黨）、桃園市張善政（國民黨）、台中市何欣純（民進黨）、台南市陳亭妃（民進黨）、高雄市賴瑞隆（民進黨）。"}}, {"@type": "Question", "name": "哪個縣市投票率最高？最低？", "acceptedAnswer": {"@type": "Answer", "text": "投票率最高為台北市 72.14%，其次為南投縣 69.14%、連江縣 67.87%；最低為金門縣 38.6%。"}}, {"@type": "Question", "name": "哪一場選舉差距最小？", "acceptedAnswer": {"@type": "Answer", "text": "雲林縣長選舉前兩名僅差 173 票（劉建國 49.21%、張嘉郡 49.16%）；其次為花蓮縣，差 357 票。"}}, {"@type": "Question", "name": "差距很小時可以重新計票嗎？", "acceptedAnswer": {"@type": "Answer", "text": "依《公職人員選舉罷免法》第 69 條，當選人與落選人得票差距在有效票數千分之三以下時，落選人得於投票日後七日內，向管轄法院聲請查封投票所之選舉人名冊及選舉票，並由法院於期限內完成重新計票。"}}, {"@type": "Question", "name": "新任縣市長什麼時候上任？", "acceptedAnswer": {"@type": "Answer", "text": "依往例，新任直轄市長及縣市長於 12 月 25 日宣誓就職，實際日期以各地方政府公告為準。"}}]}]}</script>
+<!-- /BUILD:jsonld -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
 </head>
-<body class="is-loading">
+<body>
 
-<!-- LOADER -->
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="loader-top"><span>ELECTION NIGHT</span><span>2026.11.28</span></div>
-  <div class="loader-tally" id="tally"></div>
-  <div class="stamp" id="stamp">
-    <svg viewBox="0 0 120 120" aria-hidden="true">
-      <defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1"/></feComponentTransfer></filter></defs>
-      <g filter="url(#ink)"><circle cx="60" cy="60" r="50" fill="none" stroke="#e04a30" stroke-width="8"/><path d="M58 22 V98 M58 50 Q74 54 84 66" fill="none" stroke="#e04a30" stroke-width="10" stroke-linecap="round"/></g>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-in">
+    <svg class="stamp" viewBox="0 0 120 120">
+      <defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></defs>
+      <g filter="url(#ink)" fill="none" stroke="#d9452b" stroke-linecap="round"><circle cx="60" cy="60" r="50" stroke-width="7"/><path d="M57 24 V96" stroke-width="9"/><path d="M60 50 Q74 55 83 66" stroke-width="9"/></g>
     </svg>
+    <p>謝謝每一位走進投票所的你</p>
+    <small>2026 九合一開票結果</small>
   </div>
-  <div class="loader-count"><span id="load-num">000</span><small>%</small></div>
-  <div class="loader-label">開票中<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>
-  <div class="loader-bar"><i id="load-bar"></i></div>
 </div>
 
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span class="cursor-label"></span></div></div>
-<div class="progress" aria-hidden="true"><i id="progress"></i></div>
-
 <header class="nav" id="nav">
-  <a class="brand" href="https://sectools.tw" target="_blank" rel="noopener" data-cursor="GO">
-    <span class="brand-mark">✓</span><span>sectools<b>.tw</b></span>
-  </a>
-  <nav class="nav-links">
-    <a href="#seats">席次</a><a href="#six">六都</a><a href="#map">地圖</a><a href="#list">22 縣市</a><a href="#close">激戰</a>
+  <a class="brand" href="./" aria-label="2026 九合一開票結果 首頁"><span class="brand-mark" aria-hidden="true"></span><span>九合一開票</span></a>
+  <nav class="chips" id="chips" aria-label="頁面導覽">
+    <a href="#top">總覽</a><a href="#six">六都</a><a href="#map">地圖</a><a href="#list">22 縣市</a><a href="#close">激戰區</a><a href="#numbers">數據</a><a href="#game">小遊戲</a><a href="#learn">小知識</a><a href="#faq">Q&amp;A</a>
   </nav>
-  <a href="#game" class="nav-cta" data-cursor="PLAY"><span>遊戲模式</span><i>●</i></a>
+  <div class="nav-right">
+    <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
+    <button class="theme-btn" type="button" aria-label="切換深色／淺色模式">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
 </header>
 
-<aside class="side-index" aria-hidden="true" id="side-index">
-  <a href="#top" data-i="00">開場</a><a href="#seats" data-i="01">席次</a><a href="#six" data-i="02">六都</a><a href="#map" data-i="03">地圖</a><a href="#list" data-i="04">22 縣市</a><a href="#close" data-i="05">激戰</a><a href="#council" data-i="06">議會</a><a href="#game" data-i="07">遊戲</a>
-</aside>
+<main>
+  <!-- ============ 總覽 ============ -->
+  <section class="hero wrap" id="top">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-meta">2026 地方公職人員選舉・11 月 28 日投票</p>
+        <h1>九合一<span>開票結果</span></h1>
+        <p class="hero-lead">謝謝每一位走進投票所的人。22 個縣市長已開票完成，以下整理各縣市的得票、投票率與差距，正式當選名單以中央選舉委員會 12 月 4 日公告為準。</p>
 
-<main id="smooth">
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="hero-gl" id="hero-gl"></div>
-    <div class="hero-vignette"></div>
-    <div class="hero-hud">
-      <div class="hud-tl mono">N 23°41′ · E 120°57′<br>LOCAL ELECTION / 地方公職人員選舉</div>
-      <div class="hud-tr mono" id="hud-hover">滑鼠移到地圖上<br>看各縣市投票率</div>
-    </div>
-    <div class="hero-inner">
-      <p class="hero-kicker mono"><span class="live-dot"></span>2026 · 開票夜 · ELECTION NIGHT</p>
-      <h1 class="hero-title" aria-label="九合一 開票結果">
-        <span class="ht-line"><span class="split">九合一</span></span>
-        <span class="ht-line outline"><span class="split">開票結果</span></span>
-      </h1>
-      <div class="hero-bottom">
-        <p class="hero-sub split-lines">22 個縣市、1,255 萬張縣市長選票。<br>不吵架，只看數字。</p>
-        <div class="hero-kpis">
-          <div><b class="num" data-to="22">0</b><span>縣市長</span></div>
-          <div><b class="num" data-to="919">0</b><span>縣市議員</span></div>
-          <div><b class="num" data-to="12556956">0</b><span>縣市長總票數</span></div>
+        <p class="seat-title">22 席縣市長，各政黨得票最高的席次</p>
+        <div class="seat-blocks rv" id="seat-blocks" role="img" aria-label="國民黨 11 席、民進黨 10 席、無黨籍 1 席"></div>
+        <div class="seat-legend" id="seat-legend"></div>
+        <p class="seat-note">雲林縣、花蓮縣前兩名差距不到 400 票，依法可聲請重新計票，席次仍可能變動。</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#list">查看 22 縣市結果</a>
+          <a class="btn btn-ghost" href="#game">玩投票率小遊戲</a>
         </div>
       </div>
+
+      <figure class="hero-viz rv" aria-label="各縣市投票率立體地圖">
+        <div id="hero-gl"></div>
+        <div class="readout" id="readout"><b>台灣 22 縣市</b><span>點選或移到地圖上查看</span></div>
+        <figcaption class="viz-cap">柱子越高，代表該縣市投票率越高（本島與澎湖）</figcaption>
+      </figure>
     </div>
-    <div class="hero-scroll mono"><span>SCROLL</span><i></i></div>
-    <p class="hero-legend mono">柱高 ＝ 投票率</p>
-  </section>
 
-  <!-- MARQUEE -->
-  <section class="marquee-sec" aria-hidden="true">
-    <div class="marquee m1"><div class="mq-track"><span>22 縣市長</span><em>✦</em><span>919 席議員</span><em>✦</em><span>12,556,956 票</span><em>✦</em><span>22 縣市長</span><em>✦</em><span>919 席議員</span><em>✦</em><span>12,556,956 票</span><em>✦</em></div></div>
-    <div class="marquee m2"><div class="mq-track" id="mq-turnout"></div></div>
-  </section>
-
-  <!-- SEATS (pinned scrollytelling) -->
-  <section class="seats" id="seats">
-    <div class="seats-pin">
-      <div class="seats-left">
-        <p class="eyebrow mono">01 / 縣市長席次</p>
-        <h2 class="display">22 席<br><em>怎麼分</em></h2>
-        <div class="seat-nums" id="seat-nums"></div>
-        <p class="muted small">雲林、花蓮差距不到 400 票將驗票，數字可能變動。</p>
-      </div>
-      <div class="seats-right">
-        <svg id="hemicycle" viewBox="0 0 440 250" role="img" aria-label="縣市長席次半圓圖"></svg>
-        <div class="seats-compare" id="compare"></div>
-      </div>
+    <div class="kpis rv">
+      <div class="kpi"><small>縣市長選舉總票數</small><b class="num" data-count="12556956">12,556,956</b><span>全台 22 縣市合計</span></div>
+      <div class="kpi"><small>投票率最高</small><b class="num">72.14%</b><span>台北市</span></div>
+      <div class="kpi"><small>差距最小</small><b class="num">173 票</b><span>雲林縣</span></div>
     </div>
   </section>
 
-  <!-- POPULAR VOTE -->
-  <section class="popular wrap" id="popular">
-    <p class="eyebrow mono">01b / 縣市長總得票</p>
-    <div class="pop-bar" id="popular-bar"></div>
-    <div class="pop-legend" id="popular-legend"></div>
-  </section>
-
-  <!-- SIX (horizontal) -->
-  <section class="six" id="six">
-    <div class="six-track" id="six-track">
-      <div class="six-intro">
-        <p class="eyebrow mono">02 / 六都</p>
-        <h2 class="display">六都<br><em>一字排開</em></h2>
-        <p class="muted">繼續往下滑 →</p>
-      </div>
+  <!-- ============ 六都 ============ -->
+  <section class="section wrap" id="six">
+    <div class="sec-head rv">
+      <p class="kicker">六都</p>
+      <h2>六個直轄市，三比三</h2>
+      <p class="sec-desc">六都合計約占全台七成人口。本屆國民黨在台北、新北、桃園得票最高；民進黨在台中、台南、高雄得票最高，其中台中市與上屆相比出現政黨輪替。點選卡片可看完整得票。</p>
     </div>
+    <div class="six-grid" id="six-grid"></div>
   </section>
 
-  <!-- MAP -->
-  <section class="map-sec wrap" id="map">
-    <div class="head-row">
+  <!-- ============ 地圖 ============ -->
+  <section class="section wrap" id="map">
+    <div class="sec-head row rv">
       <div>
-        <p class="eyebrow mono">03 / 互動地圖</p>
-        <h2 class="display">點一下<em>，看每個縣市</em></h2>
+        <p class="kicker">互動地圖</p>
+        <h2>點一下，看每個縣市</h2>
+        <p class="sec-desc">切換三種檢視：各縣市得票最高的政黨、投票率高低，或前兩名的差距大小。虛線框的縣市為差距極小、可能進行重新計票的地方。</p>
       </div>
-      <div class="seg" role="tablist" id="map-mode">
-        <button class="on" data-mode="party" role="tab" aria-selected="true">當選政黨</button>
+      <div class="seg" role="tablist" id="map-mode" aria-label="地圖檢視">
+        <button class="on" data-mode="party" role="tab" aria-selected="true">得票最高政黨</button>
         <button data-mode="turnout" role="tab" aria-selected="false">投票率</button>
         <button data-mode="margin" role="tab" aria-selected="false">勝負差距</button>
       </div>
     </div>
     <div class="map-wrap">
-      <div class="map-card" id="map-card">
-        <div class="map-grid" aria-hidden="true"></div>
+      <div class="map-card rv" id="map-card">
         <svg id="tw-map" role="img" aria-label="台灣各縣市開票結果地圖"></svg>
         <div class="map-scale" id="map-scale"></div>
         <div class="map-tip" id="map-tip"></div>
       </div>
-      <aside class="detail" id="detail" aria-live="polite"></aside>
+      <aside class="panel detail rv" id="detail" aria-live="polite"></aside>
     </div>
   </section>
 
-  <!-- LIST -->
-  <section class="list-sec wrap" id="list">
-    <div class="head-row">
-      <div>
-        <p class="eyebrow mono">04 / 全部結果</p>
-        <h2 class="display">22 縣市<em>，一次看完</em></h2>
+  <!-- ============ 22 縣市 ============ -->
+  <section class="section wrap" id="list">
+    <div class="sec-head rv">
+      <p class="kicker">全部結果</p>
+      <h2>22 縣市長開票結果</h2>
+      <p class="sec-desc">每張卡片顯示得票最高的候選人、得票率、次高票與投票率。可以直接搜尋縣市或候選人姓名，點進去有各縣市的完整頁面。</p>
+    </div>
+    <div class="tools">
+      <label class="search"><span class="sr-only">搜尋縣市或候選人</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="搜尋縣市或候選人，例如：台中、蔣萬安" autocomplete="off" enterkeyhint="search">
+      </label>
+      <div class="seg" id="filter" aria-label="篩選">
+        <button class="on" data-f="all">全部</button><button data-f="six">六都</button><button data-f="北">北部</button><button data-f="中">中部</button><button data-f="南">南部</button><button data-f="東">東部</button><button data-f="離島">離島</button><button data-f="pending">待驗票</button>
       </div>
-      <div class="seg" id="filter">
-        <button class="on" data-f="all">全部</button><button data-f="six">六都</button><button data-f="北">北</button><button data-f="中">中</button><button data-f="南">南</button><button data-f="東">東</button><button data-f="離島">離島</button><button data-f="pending">待驗票</button>
+    </div>
+    <div class="cards" id="cards">
+<!-- BUILD:cards -->
+<a class="rc" href="keelung/" style="--pc:#4a6cc0" data-id="C" data-region="北" data-six="false" data-pending="false"><div class="rc-h"><div><span class="rc-idx">市・北部</span><h3>基隆市</h3></div><small>KEELUNG CITY</small></div><div class="rc-w"><span class="dot"></span><span class="n">謝國樑</span><small class="muted">國民黨</small><span class="p">51.26%</span></div><div class="rc-bar"><i style="width:51.26%;background:#4a6cc0"></i><i style="width:47.61%;background:#3d8f5f"></i></div><div class="rc-meta"><span>次高 童子瑋 47.61%</span><span>投票率 63.38%</span></div></a>
+<a class="rc" href="taipei/" style="--pc:#4a6cc0" data-id="A" data-region="北" data-six="true" data-pending="false"><div class="rc-h"><div><span class="rc-idx">直轄市・北部</span><h3>台北市</h3></div><small>TAIPEI CITY</small></div><div class="rc-w"><span class="dot"></span><span class="n">蔣萬安</span><small class="muted">國民黨</small><span class="p">53.72%</span></div><div class="rc-bar"><i style="width:53.72%;background:#4a6cc0"></i><i style="width:45.69%;background:#3d8f5f"></i></div><div class="rc-meta"><span>次高 沈伯洋 45.69%</span><span>投票率 72.14%</span></div></a>
+<a class="rc" href="new-taipei/" style="--pc:#4a6cc0" data-id="F" data-region="北" data-six="true" data-pending="false"><div class="rc-h"><div><span class="rc-idx">直轄市・北部</span><h3>新北市</h3></div><small>NEW TAIPEI CITY</small></div><div class="rc-w"><span class="dot"></span><span class="n">李四川</span><small class="muted">國民黨</small><span class="p">51.21%</span></div><div class="rc-bar"><i style="width:51.21%;background:#4a6cc0"></i><i style="width:48.25%;background:#3d8f5f"></i></div><div class="rc-meta"><span>次高 蘇巧慧 48.25%</span><span>投票率 64.31%</span></div></a>
+<a class="rc" href="taoyuan/" style="--pc:#4a6cc0" data-id="H" data-region="北" data-six="true" data-pending="false"><div class="rc-h"><div><span class="rc-idx">直轄市・北部</span><h3>桃園市</h3></div><small>TAOYUAN CITY</small></div><div class="rc-w"><span class="dot"></span><span class="n">張善政</span><small class="muted">國民黨</small><span class="p">55.68%</span></div><div class="rc-bar"><i style="width:55.68%;background:#4a6cc0"></i><i style="width:44.32%;background:#3d8f5f"></i></div><div class="rc-meta"><span>次高 黃世杰 44.32%</span><span>投票率 60.43%</span></div></a>
+<a class="rc" href="hsinchu-city/" style="--pc:#9c9387" data-id="O" data-region="北" data-six="false" data-pending="false"><div class="rc-h"><div><span class="rc-idx">市・北部</span><h3>新竹市</h3></div><small>HSINCHU CITY</small></div><div class="rc-w"><span class="dot"></span><span class="n">高虹安</span><small class="muted">無黨籍</small><span class="p">57.44%</span></div><div class="rc-bar"><i style="width:57.44%;background:#9c9387"></i><i style="width:39.7%;background:#3d8f5f"></i></div><div class="rc-meta"><span>次高 莊競程 39.70%</span><span>投票率 62.51%</span></div></a>
+<a class="rc" href="hsinchu-county/" style="--pc:#3d8f5f" data-id="J" data-region="北" data-six="false" data-pending="false"><div class="rc-h"><div><span class="rc-idx">縣・北部</span><h3>新竹縣</h3></div><small>HSINCHU COUNTY</small></div><div class="rc-w"><span class="dot"></span><span class="n">鄭朝方</span><small class="muted">民進黨</small><span class="p">57.35%</span></div><div class="rc-bar"><i style="width:57.35%;background:#3d8f5f"></i><i style="width:40.38%;background:#4a6cc0"></i></div><div class="rc-meta"><span>次高 徐欣瑩 40.38%</span><span>投票率 64.69%</span></div></a>
+<a class="rc" href="miaoli/" style="--pc:#4a6cc0" data-id="K" data-region="中" data-six="false" data-pending="false"><div class="rc-h"><div><span class="rc-idx">縣・中部</span><h3>苗栗縣</h3></div><small>MIAOLI COUNTY</small></div><div class="rc-w"><span class="dot"></span><span class="n">鍾東錦</span><small class="muted">國民黨</small><span class="p">62.21%</span></div><div class="rc-bar"><i style="width:62.21%;background:#4a6cc0"></i><i style="width:37.79%;background:#3d8f5f"></i></div><div class="rc-meta"><span>次高 陳品安 37.79%</span><span>投票率 65.02%</span></div></a>
+<a class="rc" href="taichung/" style="--pc:#3d8f5f" data-id="B" data-region="中" data-six="true" data-pending="false"><div class="rc-h"><div><span class="rc-idx">直轄市・中部</span><h3>台中市</h3></div><small>TAICHUNG CITY</small></div><div class="rc-w"><span class="dot"></span><span class="n">何欣純</span><small class="muted">民進黨</small><span class="p">50.68%</span></div><div class="rc-bar"><i style="width:50.68%;background:#3d8f5f"></i><i style="width:48.39%;background:#4a6cc0"></i></div><div class="rc-meta"><span>次高 江啟臣 48.39%</span><span>投票率 65.05%</span></div></a>
+<a class="rc" href="changhua/" style="--pc:#3d8f5f" data-id="N" data-region="中" data-six="false" data-pending="false"><div class="rc-h"><div><span class="rc-idx">縣・中部</span><h3>彰化縣</h3></div><small>CHANGHUA COUNTY</small></div><div class="rc-w"><span class="dot"></span><span class="n">陳素月</span><small class="muted">民進黨</small><span class="p">46.24%</span></div><div class="rc-bar"><i style="width:46.24%;background:#3d8f5f"></i><i style="width:40.79%;background:#4a6cc0"></i></div><div class="rc-meta"><span>次高 魏平政 40.79%</span><span>投票率 65.89%</span></div></a>
+<a class="rc" href="nantou/" style="--pc:#4a6cc0" data-id="M" data-region="中" data-six="false" data-pending="false"><div class="rc-h"><div><span class="rc-idx">縣・中部</span><h3>南投縣</h3></div><small>NANTOU COUNTY</small></div><div class="rc-w"><span class="dot"></span><span class="n">許淑華</span><small class="muted">國民黨</small><span class="p">62.50%</span></div><div class="rc-bar"><i style="width:62.5%;background:#4a6cc0"></i><i style="width:37.5%;background:#3d8f5f"></i></div><div class="rc-meta"><span>次高 温世政 37.50%</span><span>投票率 69.14%</span></div></a>
+<a class="rc" href="yunlin/" style="--pc:#3d8f5f" data-id="P" data-region="中" data-six="false" data-pending="true"><div class="rc-h"><div><span class="rc-idx">縣・中部</span><h3>雲林縣</h3></div><span class="pill pend">可能重新計票</span></div><div class="rc-w"><span class="dot"></span><span class="n">劉建國</span><small class="muted">民進黨</small><span class="p">49.21%</span></div><div class="rc-bar"><i style="width:49.21%;background:#3d8f5f"></i><i style="width:49.16%;background:#4a6cc0"></i></div><div class="rc-meta"><span>次高 張嘉郡 49.16%</span><span>投票率 67.31%</span></div></a>
+<a class="rc" href="chiayi-city/" style="--pc:#3d8f5f" data-id="I" data-region="南" data-six="false" data-pending="false"><div class="rc-h"><div><span class="rc-idx">市・南部</span><h3>嘉義市</h3></div><small>CHIAYI CITY</small></div><div class="rc-w"><span class="dot"></span><span class="n">王美惠</span><small class="muted">民進黨</small><span class="p">53.28%</span></div><div class="rc-bar"><i style="width:53.28%;background:#3d8f5f"></i><i style="width:42.25%;background:#3a9ba0"></i></div><div class="rc-meta"><span>次高 張啓楷 42.25%</span><span>投票率 61.41%</span></div></a>
+<a class="rc" href="chiayi-county/" style="--pc:#3d8f5f" data-id="Q" data-region="南" data-six="false" data-pending="false"><div class="rc-h"><div><span class="rc-idx">縣・南部</span><h3>嘉義縣</h3></div><small>CHIAYI COUNTY</small></div><div class="rc-w"><span class="dot"></span><span class="n">蔡易餘</span><small class="muted">民進黨</small><span class="p">55.87%</span></div><div class="rc-bar"><i style="width:55.87%;background:#3d8f5f"></i><i style="width:44.13%;background:#9c9387"></i></div><div class="rc-meta"><span>次高 吳品叡 44.13%</span><span>投票率 66.58%</span></div></a>
+<a class="rc" href="tainan/" style="--pc:#3d8f5f" data-id="D" data-region="南" data-six="true" data-pending="false"><div class="rc-h"><div><span class="rc-idx">直轄市・南部</span><h3>台南市</h3></div><small>TAINAN CITY</small></div><div class="rc-w"><span class="dot"></span><span class="n">陳亭妃</span><small class="muted">民進黨</small><span class="p">52.49%</span></div><div class="rc-bar"><i style="width:52.49%;background:#3d8f5f"></i><i style="width:44.7%;background:#4a6cc0"></i></div><div class="rc-meta"><span>次高 謝龍介 44.70%</span><span>投票率 64.2%</span></div></a>
+<a class="rc" href="kaohsiung/" style="--pc:#3d8f5f" data-id="E" data-region="南" data-six="true" data-pending="false"><div class="rc-h"><div><span class="rc-idx">直轄市・南部</span><h3>高雄市</h3></div><small>KAOHSIUNG CITY</small></div><div class="rc-w"><span class="dot"></span><span class="n">賴瑞隆</span><small class="muted">民進黨</small><span class="p">52.90%</span></div><div class="rc-bar"><i style="width:52.9%;background:#3d8f5f"></i><i style="width:45.79%;background:#4a6cc0"></i></div><div class="rc-meta"><span>次高 柯志恩 45.79%</span><span>投票率 64.33%</span></div></a>
+<a class="rc" href="pingtung/" style="--pc:#3d8f5f" data-id="T" data-region="南" data-six="false" data-pending="false"><div class="rc-h"><div><span class="rc-idx">縣・南部</span><h3>屏東縣</h3></div><small>PINGTUNG COUNTY</small></div><div class="rc-w"><span class="dot"></span><span class="n">周春米</span><small class="muted">民進黨</small><span class="p">61.46%</span></div><div class="rc-bar"><i style="width:61.46%;background:#3d8f5f"></i><i style="width:38.54%;background:#4a6cc0"></i></div><div class="rc-meta"><span>次高 蘇清泉 38.54%</span><span>投票率 67.44%</span></div></a>
+<a class="rc" href="yilan/" style="--pc:#3d8f5f" data-id="G" data-region="東" data-six="false" data-pending="false"><div class="rc-h"><div><span class="rc-idx">縣・東部</span><h3>宜蘭縣</h3></div><small>YILAN COUNTY</small></div><div class="rc-w"><span class="dot"></span><span class="n">林國漳</span><small class="muted">民進黨</small><span class="p">53.74%</span></div><div class="rc-bar"><i style="width:53.74%;background:#3d8f5f"></i><i style="width:44.33%;background:#4a6cc0"></i></div><div class="rc-meta"><span>次高 吳宗憲 44.33%</span><span>投票率 65.67%</span></div></a>
+<a class="rc" href="hualien/" style="--pc:#4a6cc0" data-id="U" data-region="東" data-six="false" data-pending="true"><div class="rc-h"><div><span class="rc-idx">縣・東部</span><h3>花蓮縣</h3></div><span class="pill pend">可能重新計票</span></div><div class="rc-w"><span class="dot"></span><span class="n">游淑貞</span><small class="muted">國民黨</small><span class="p">37.66%</span></div><div class="rc-bar"><i style="width:37.66%;background:#4a6cc0"></i><i style="width:37.45%;background:#9c9387"></i><i style="width:24.51%;background:#9c9387"></i></div><div class="rc-meta"><span>次高 張峻 37.45%</span><span>投票率 64.26%</span></div></a>
+<a class="rc" href="taitung/" style="--pc:#4a6cc0" data-id="V" data-region="東" data-six="false" data-pending="false"><div class="rc-h"><div><span class="rc-idx">縣・東部</span><h3>台東縣</h3></div><small>TAITUNG COUNTY</small></div><div class="rc-w"><span class="dot"></span><span class="n">吳秀華</span><small class="muted">國民黨</small><span class="p">61.35%</span></div><div class="rc-bar"><i style="width:61.35%;background:#4a6cc0"></i><i style="width:36.39%;background:#3d8f5f"></i></div><div class="rc-meta"><span>次高 陳瑩 36.39%</span><span>投票率 65.05%</span></div></a>
+<a class="rc" href="penghu/" style="--pc:#4a6cc0" data-id="X" data-region="離島" data-six="false" data-pending="false"><div class="rc-h"><div><span class="rc-idx">縣・離島</span><h3>澎湖縣</h3></div><small>PENGHU COUNTY</small></div><div class="rc-w"><span class="dot"></span><span class="n">陳振中</span><small class="muted">國民黨</small><span class="p">42.24%</span></div><div class="rc-bar"><i style="width:42.24%;background:#4a6cc0"></i><i style="width:31.34%;background:#3d8f5f"></i></div><div class="rc-meta"><span>次高 吳淑瑾 31.34%</span><span>投票率 57.08%</span></div></a>
+<a class="rc" href="kinmen/" style="--pc:#4a6cc0" data-id="W" data-region="離島" data-six="false" data-pending="false"><div class="rc-h"><div><span class="rc-idx">縣・離島</span><h3>金門縣</h3></div><small>KINMEN COUNTY</small></div><div class="rc-w"><span class="dot"></span><span class="n">陳玉珍</span><small class="muted">國民黨</small><span class="p">63.50%</span></div><div class="rc-bar"><i style="width:63.5%;background:#4a6cc0"></i><i style="width:29.27%;background:#9c9387"></i></div><div class="rc-meta"><span>次高 李文良 29.27%</span><span>投票率 38.6%</span></div></a>
+<a class="rc" href="lienchiang/" style="--pc:#4a6cc0" data-id="Z" data-region="離島" data-six="false" data-pending="false"><div class="rc-h"><div><span class="rc-idx">縣・離島</span><h3>連江縣</h3></div><small>LIENCHIANG COUNTY</small></div><div class="rc-w"><span class="dot"></span><span class="n">王忠銘</span><small class="muted">國民黨</small><span class="p">58.33%</span></div><div class="rc-bar"><i style="width:58.33%;background:#4a6cc0"></i><i style="width:41.67%;background:#9c9387"></i></div><div class="rc-meta"><span>次高 曹爾元 41.67%</span><span>投票率 67.87%</span></div></a>
+<!-- /BUILD:cards -->
+    </div>
+    <p class="empty" id="empty" hidden>找不到符合的縣市或候選人</p>
+  </section>
+
+  <!-- ============ 激戰區 ============ -->
+  <section class="section wrap" id="close">
+    <div class="sec-head rv">
+      <p class="kicker">每一票都算數</p>
+      <h2>差距最小的五個縣市</h2>
+    </div>
+    <div class="close-hero rv">
+      <div class="close-num"><span id="close-num">173</span><small>票</small></div>
+      <div class="close-text">
+        <p>雲林縣長選舉，前兩名只差 <b>173 票</b>，不到全縣有效票的萬分之五。花蓮縣也僅差 <b>357 票</b>。</p>
+        <p>依《公職人員選舉罷免法》第 69 條，得票差距在有效票數千分之三以下時，落選人可於投票日後七日內向法院聲請查封投票所選舉票並重新計票。</p>
       </div>
     </div>
-    <div class="cards" id="cards"></div>
+    <div id="close-list"></div>
   </section>
 
-  <!-- CLOSE -->
-  <section class="close-sec" id="close">
-    <div class="close-pin">
-      <p class="eyebrow mono">05 / 每一票都算數</p>
-      <div class="close-big"><span id="close-num">0</span><small>票</small></div>
-      <p class="close-cap">雲林縣長選舉，前兩名的差距。<br><span class="muted">不到全縣選票的 0.05%。你的一票，真的有差。</span></p>
+  <!-- ============ 數據 ============ -->
+  <section class="section wrap" id="numbers">
+    <div class="sec-head rv">
+      <p class="kicker">更多數據</p>
+      <h2>投票率、總得票與議員席次</h2>
+      <p class="sec-desc">除了縣市長，九合一同時選出直轄市及縣市議員。以下是各縣市投票率排行、全台縣市長總得票，以及議員席次的分布。</p>
     </div>
-    <div class="wrap close-list" id="close-list"></div>
-  </section>
-
-  <!-- COUNCIL + TURNOUT -->
-  <section class="council wrap" id="council">
     <div class="two">
-      <div class="panel">
-        <p class="eyebrow mono">06 / 縣市議員</p>
-        <h3 class="display sm">919 席</h3>
-        <div class="waffle" id="waffle" aria-label="議員席次方格圖"></div>
-        <div class="pop-legend sm" id="council-legend"></div>
-        <p class="muted tiny">依 RTI 各縣市資料加總；「其他」含無黨籍與其他政黨。</p>
+      <div class="panel rv">
+        <h3 class="sec-h">各縣市投票率排行</h3>
+        <div id="turnout-list"></div>
+        <p class="muted tiny" style="margin-top:12px">金門縣投票率較低，與設籍但長期不在當地居住的人數較多有關。</p>
       </div>
-      <div class="panel">
-        <p class="eyebrow mono">06b / 投票率排行</p>
-        <h3 class="display sm">誰最愛投票</h3>
-        <div class="turnout-list" id="turnout-list"></div>
+      <div>
+        <div class="panel rv">
+          <h3 class="sec-h">縣市長選舉總得票</h3>
+          <div class="stack" id="popular-bar"></div>
+          <div class="legend" id="popular-legend"></div>
+        </div>
+        <div class="panel rv" style="margin-top:16px">
+          <h3 class="sec-h">與 2022 年相比（縣市長席次）</h3>
+          <table class="cmp" id="compare"></table>
+        </div>
+        <div class="panel rv" style="margin-top:16px">
+          <h3 class="sec-h">縣市議員 919 席</h3>
+          <div class="waffle" id="waffle" role="img" aria-label="議員席次方格圖"></div>
+          <div class="legend" id="council-legend"></div>
+          <p class="muted tiny" style="margin-top:10px">依中央廣播電臺各縣市資料加總；「其他」包含無黨籍與其他政黨。</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- GAME -->
-  <section class="game-sec" id="game">
-    <div class="game-bg" aria-hidden="true"><span>GAME</span><span>MODE</span></div>
-    <div class="wrap">
-      <div class="head-row">
-        <div>
-          <p class="eyebrow mono">07 / GAME MODE</p>
-          <h2 class="display">選後<em>腦力挑戰</em></h2>
-          <p class="muted">不分藍綠白，只考你對台灣的了解。</p>
-        </div>
-        <div class="seg" id="game-tabs">
-          <button class="on" data-g="hl">投票率 高或低</button>
-          <button data-g="geo">縣市地圖快找</button>
-        </div>
+  <!-- ============ 遊戲 ============ -->
+  <section class="section wrap" id="game">
+    <div class="sec-head row rv">
+      <div>
+        <p class="kicker">小遊戲</p>
+        <h2>考考你對台灣的了解</h2>
+        <p class="sec-desc">兩個小遊戲都跟政黨無關：一個猜投票率，一個在地圖上找縣市。玩完可以把成績分享給朋友。</p>
       </div>
+      <div class="seg" id="game-tabs">
+        <button class="on" data-g="hl">投票率 高或低</button>
+        <button data-g="geo">地圖找縣市</button>
+      </div>
+    </div>
 
-      <div class="game" id="game-hl">
-        <div class="game-hud mono"><span>STREAK <b id="hl-streak">0</b></span><span>BEST <b id="hl-best">0</b></span></div>
-        <div class="hl-arena">
-          <div class="hl-card" id="hl-a"></div>
-          <div class="hl-vs mono">VS</div>
-          <div class="hl-card mystery" id="hl-b"></div>
-        </div>
-        <div class="hl-actions" id="hl-actions">
-          <button class="btn btn-primary" data-guess="higher" data-cursor="↑">▲ 比較高</button>
-          <button class="btn btn-ghost" data-guess="lower" data-cursor="↓">▼ 比較低</button>
-        </div>
-        <div class="game-over" id="hl-over" hidden></div>
+    <div class="panel game" id="game-hl">
+      <div class="game-hud"><span>連續答對<b id="hl-streak">0</b></span><span>最佳紀錄<b id="hl-best">0</b></span></div>
+      <div class="hl-arena">
+        <div class="hl-card" id="hl-a"></div>
+        <div class="hl-vs">VS</div>
+        <div class="hl-card mystery" id="hl-b"></div>
       </div>
+      <div class="hl-actions" id="hl-actions">
+        <button class="btn btn-primary" data-guess="higher">比較高 ↑</button>
+        <button class="btn btn-ghost" data-guess="lower">比較低 ↓</button>
+      </div>
+      <div class="game-over" id="hl-over" hidden></div>
+    </div>
 
-      <div class="game" id="game-geo" hidden>
-        <div class="game-hud mono"><span>ROUND <b id="geo-round">1</b>/10</span><span>SCORE <b id="geo-score">0</b></span><span>TIME <b id="geo-time">0.0</b>s</span></div>
-        <p class="geo-prompt" id="geo-prompt">按「開始」挑戰：在地圖上找到指定縣市</p>
-        <div class="geo-stage"><svg id="geo-map" role="img" aria-label="縣市地圖遊戲"></svg></div>
-        <div class="hl-actions"><button class="btn btn-primary" id="geo-start" data-cursor="GO">開始挑戰</button></div>
-        <div class="game-over" id="geo-over" hidden></div>
-      </div>
+    <div class="panel game" id="game-geo" hidden>
+      <div class="game-hud"><span>題目<b id="geo-round">1</b> / 10</span><span>分數<b id="geo-score">0</b></span><span>秒數<b id="geo-time">0.0</b></span></div>
+      <p class="geo-prompt" id="geo-prompt">按下開始，在地圖上找出題目指定的縣市</p>
+      <div class="geo-stage"><svg id="geo-map" role="img" aria-label="縣市地圖遊戲"></svg></div>
+      <div class="hl-actions"><button class="btn btn-primary" id="geo-start">開始挑戰</button></div>
+      <div class="game-over" id="geo-over" hidden></div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="about wrap" id="about">
-    <h3 class="mono eyebrow">關於資料</h3>
-    <ul class="src">
-      <li>本站為<strong>非官方</strong>整理，數字來自 <a href="https://election2026.rti.org.tw/en/results.html" target="_blank" rel="noopener">中央廣播電臺</a>、<a href="https://www.cna.com.tw/news/aipl/202611285005.aspx" target="_blank" rel="noopener">中央社</a>、<a href="https://mrmad.com.tw/2026-taiwan-local-election-results" target="_blank" rel="noopener">瘋先生</a> 之開票統計（整理於 2026-11-29）。</li>
-      <li>正式當選結果以 <a href="https://www.cec.gov.tw/" target="_blank" rel="noopener">中央選舉委員會</a> 2026-12-04 公告為準。雲林縣、花蓮縣差距極小，將進行驗票。</li>
-      <li>政黨色彩僅依各黨慣用代表色呈現，本站不代表任何政治立場，也不做任何候選人或政黨評論。</li>
-      <li>地圖圖資：<a href="https://github.com/dkaoster/taiwan-atlas" target="_blank" rel="noopener">taiwan-atlas</a>（政府資料開放授權）。</li>
+  <!-- ============ 小知識 ============ -->
+  <section class="section wrap" id="learn">
+    <div class="sec-head rv">
+      <p class="kicker">選舉小知識</p>
+      <h2>九合一是哪九種選舉？</h2>
+    </div>
+    <div class="prose rv">
+      <p>「九合一」是指同一天合併舉行的九種地方公職人員選舉。每位選民實際領到的選票數量，依居住地區不同而有差異，一般為三到六張。</p>
+      <ol class="nine">
+        <li>直轄市長</li><li>直轄市議員</li><li>縣市長</li>
+        <li>縣市議員</li><li>鄉鎮市長</li><li>鄉鎮市民代表</li>
+        <li>直轄市山地原住民區長</li><li>直轄市山地原住民區民代表</li><li>村里長</li>
+      </ol>
+
+      <h3>重要時程</h3>
+      <ol class="timeline">
+        <li><b>11 月 28 日</b>　投票日，上午 8 時至下午 4 時投票，結束後各投票所當場開票。</li>
+        <li><b>12 月 4 日</b>　中央選舉委員會審定並公告當選人名單（以中選會正式公告為準）。</li>
+        <li><b>投票日後 7 日內</b>　得票差距在有效票千分之三以下者，落選人可向法院聲請重新計票。</li>
+        <li><b>12 月 25 日</b>　依往例為新任地方首長就職日。</li>
+      </ol>
+
+      <h3>讀數字前，先知道這三件事</h3>
+    </div>
+    <div class="know-grid rv">
+      <div class="know"><b>投票率怎麼算</b><p>投票人數除以選舉人數。選舉人數包含設籍但不住在當地的人，所以離島或外移人口多的縣市投票率通常較低。</p></div>
+      <div class="know"><b>得票率怎麼算</b><p>候選人得票數除以有效票數，不含廢票。因此各候選人得票率加總為 100%。</p></div>
+      <div class="know"><b>「當選」何時確定</b><p>開票當晚的結果由媒體依各投票所資料統計，具法律效力的是中選會的當選公告；若有重新計票或選舉訴訟，則依法院結果。</p></div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section wrap" id="faq">
+    <div class="sec-head rv">
+      <p class="kicker">常見問題</p>
+      <h2>關於 2026 九合一，大家最常問</h2>
+    </div>
+    <div class="faq">
+<!-- BUILD:faq -->
+<details class="faq-item"><summary><h3>2026 九合一選舉是哪一天？</h3><span class="faq-plus" aria-hidden="true"></span></summary><p>2026 年地方公職人員選舉（九合一）於 2026 年 11 月 28 日（星期六）投票，投票時間為上午 8 時至下午 4 時，投票結束後各投票所當場開票。</p></details>
+<details class="faq-item"><summary><h3>正式當選名單什麼時候公告？</h3><span class="faq-plus" aria-hidden="true"></span></summary><p>依中央選舉委員會作業時程，當選人名單預計於 2026-12-04 審定公告。本站數字為開票當晚之統計整理，一切以中選會公告為準。</p></details>
+<details class="faq-item"><summary><h3>22 縣市長各政黨拿下幾席？</h3><span class="faq-plus" aria-hidden="true"></span></summary><p>依開票統計，中國國民黨 11 席、民主進步黨 10 席、無黨籍 1 席、台灣民眾黨 0 席。2022 年則為國民黨 14 席、民進黨 5 席、無黨籍 2 席、民眾黨 1 席。雲林縣、花蓮縣差距極小，結果仍可能變動。</p></details>
+<details class="faq-item"><summary><h3>六都市長是誰？</h3><span class="faq-plus" aria-hidden="true"></span></summary><p>依開票統計：台北市蔣萬安（國民黨）、新北市李四川（國民黨）、桃園市張善政（國民黨）、台中市何欣純（民進黨）、台南市陳亭妃（民進黨）、高雄市賴瑞隆（民進黨）。</p></details>
+<details class="faq-item"><summary><h3>哪個縣市投票率最高？最低？</h3><span class="faq-plus" aria-hidden="true"></span></summary><p>投票率最高為台北市 72.14%，其次為南投縣 69.14%、連江縣 67.87%；最低為金門縣 38.6%。</p></details>
+<details class="faq-item"><summary><h3>哪一場選舉差距最小？</h3><span class="faq-plus" aria-hidden="true"></span></summary><p>雲林縣長選舉前兩名僅差 173 票（劉建國 49.21%、張嘉郡 49.16%）；其次為花蓮縣，差 357 票。</p></details>
+<details class="faq-item"><summary><h3>差距很小時可以重新計票嗎？</h3><span class="faq-plus" aria-hidden="true"></span></summary><p>依《公職人員選舉罷免法》第 69 條，當選人與落選人得票差距在有效票數千分之三以下時，落選人得於投票日後七日內，向管轄法院聲請查封投票所之選舉人名冊及選舉票，並由法院於期限內完成重新計票。</p></details>
+<details class="faq-item"><summary><h3>新任縣市長什麼時候上任？</h3><span class="faq-plus" aria-hidden="true"></span></summary><p>依往例，新任直轄市長及縣市長於 12 月 25 日宣誓就職，實際日期以各地方政府公告為準。</p></details>
+<!-- /BUILD:faq -->
+    </div>
+  </section>
+
+  <!-- ============ 相關連結 / 免責 ============ -->
+  <section class="section wrap" id="about">
+    <div class="sec-head rv">
+      <p class="kicker">資料來源與相關連結</p>
+      <h2>以中選會公告為準</h2>
+    </div>
+    <ul class="links rv">
+      <li><a href="https://www.cec.gov.tw/" target="_blank" rel="noopener">中央選舉委員會</a><small>當選人名單之正式公告機關</small></li>
+      <li><a href="https://db.cec.gov.tw/" target="_blank" rel="noopener">中選會選舉資料庫</a><small>歷屆選舉正式統計資料</small></li>
+      <li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020010" target="_blank" rel="noopener">公職人員選舉罷免法</a><small>全國法規資料庫</small></li>
+      <li><a href="https://election2026.rti.org.tw/en/results.html" target="_blank" rel="noopener">中央廣播電臺 選舉專頁</a><small>本站開票數字主要來源</small></li>
+      <li><a href="https://www.cna.com.tw/news/aipl/202611285005.aspx" target="_blank" rel="noopener">中央社 縣市長當選名單</a><small>當選名單與後續報導</small></li>
+      <li><a href="https://mrmad.com.tw/2026-taiwan-local-election-results" target="_blank" rel="noopener">瘋先生 選舉結果整理</a><small>總得票數交叉比對</small></li>
     </ul>
+    <div class="disclaimer rv">
+      <h3>免責聲明</h3>
+      <ol>
+        <li>本網站為非官方之開票資訊整理，數字取自上列媒體於 2026 年 11 月 29 日之開票統計，可能與最終結果有出入。<strong>一切選舉結果以中央選舉委員會公告及法院判決為準。</strong></li>
+        <li>本網站不代表任何政黨、候選人或政治團體，不從事任何競選或助選活動，亦不對任何候選人或政黨作出評價。政黨顏色僅依一般慣用代表色呈現。</li>
+        <li>本網站所提供之資訊僅供參考，使用者應自行查證；因使用本網站資訊所生之任何損失，本網站不負賠償責任。</li>
+        <li>如發現資料錯誤，歡迎透過 <a href="https://github.com/stwater20/2026-Taiwan-Local-Elections/issues" target="_blank" rel="noopener">GitHub Issues</a> 回報，我們會儘速更正。</li>
+        <li>地圖圖資取自 <a href="https://github.com/dkaoster/taiwan-atlas" target="_blank" rel="noopener">taiwan-atlas</a>（政府資料開放授權條款）。</li>
+      </ol>
+    </div>
   </section>
 </main>
 
 <footer class="footer" id="footer">
-  <p class="mono eyebrow">MADE BY</p>
-  <a class="big-link" href="https://sectools.tw" target="_blank" rel="noopener" data-cursor="GO" id="big-link"><span class="split">sectools</span><b class="split">.tw</b></a>
+  <p class="eyebrow">MADE BY</p>
+  <a class="big-link" href="https://sectools.tw/?utm_source=election2026&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener" id="big-link"><span>sectools</span><b>.tw</b></a>
   <p class="muted">更多實用工具與資安小知識，都在 sectools.tw</p>
-  <div class="footer-row mono">
-    <span>© 2026 SECTOOLS.TW · 非官方開票資訊整理</span>
-    <button class="share-btn" id="share" data-cursor="SHARE">分享這頁 ↗</button>
+  <div class="footer-row">
+    <span>© 2026 sectools.tw・非官方開票資訊整理・<a href="en/">English</a></span>
+    <button class="share-btn" id="share" type="button">分享這一頁</button>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/data.js"></script>
-<script src="js/app.js"></script>
-<script src="js/game.js"></script>
-<script type="module" src="js/hero3d.js"></script>
+<script src="js/data.js?v=20261129192309"></script>
+<script src="js/app.js?v=20261129192309"></script>
+<script src="js/game.js?v=20261129192309"></script>
+<script type="module" src="js/hero3d.js?v=20261129192309"></script>
 </body>
 </html>
