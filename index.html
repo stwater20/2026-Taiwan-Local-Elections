@@ -3,96 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2026 九合一選舉開票結果｜22 縣市長當選名單・互動地圖・小遊戲 | sectools.tw</title>
-<meta name="description" content="2026 九合一地方選舉開票結果一次看：22 縣市長得票數、得票率、投票率互動地圖、六都結果、議員席次，還有投票率猜猜看與縣市地圖挑戰小遊戲。由 sectools.tw 製作。">
+<title>2026 九合一選舉開票結果｜22 縣市長當選名單・3D 互動地圖・小遊戲 | sectools.tw</title>
+<meta name="description" content="2026 九合一地方選舉開票結果一次看：22 縣市長得票數、得票率、投票率 3D 互動地圖、六都結果、議員席次，還有投票率猜猜看與縣市地圖挑戰小遊戲。由 sectools.tw 製作。">
 <meta name="keywords" content="2026九合一,2026地方選舉,選舉結果,開票結果,縣市長當選名單,六都,投票率,sectools.tw">
-<meta name="theme-color" content="#07080d">
+<meta name="theme-color" content="#050507">
 <link rel="canonical" href="https://stwater20.github.io/2026-Taiwan-Local-Elections/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="2026 九合一開票結果 · 互動地圖 + 小遊戲">
-<meta property="og:description" content="22 縣市長結果、投票率地圖、議員席次，還能玩投票率猜猜看。by sectools.tw">
+<meta property="og:title" content="2026 九合一開票夜 · 3D 互動地圖 + 小遊戲">
+<meta property="og:description" content="22 縣市長結果、投票率 3D 地圖、議員席次，還能玩投票率猜猜看。by sectools.tw">
 <meta property="og:image" content="https://stwater20.github.io/2026-Taiwan-Local-Elections/og.png">
 <meta property="og:url" content="https://stwater20.github.io/2026-Taiwan-Local-Elections/">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080d'/%3E%3Cpath d='M18 33l9 9 19-21' stroke='%23e8ff6b' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050507'/%3E%3Cpath d='M18 33l9 9 19-21' stroke='%23d4ff3a' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Dataset","name":"2026 台灣九合一地方選舉 縣市長開票結果（非官方整理）","description":"22 縣市長候選人得票數、得票率與投票率。正式結果以中選會公告為準。","temporalCoverage":"2026-11-28","creator":{"@type":"Organization","name":"sectools.tw","url":"https://sectools.tw"},"isAccessibleForFree":true}
 </script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
 </head>
-<body>
+<body class="is-loading">
+
+<!-- LOADER -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-top"><span>ELECTION NIGHT</span><span>2026.11.28</span></div>
+  <div class="loader-tally" id="tally"></div>
+  <div class="loader-count"><span id="load-num">000</span><small>%</small></div>
+  <div class="loader-label">開票中<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>
+  <div class="loader-bar"><i id="load-bar"></i></div>
+</div>
+
 <div class="grain" aria-hidden="true"></div>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="cursor-glow" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span class="cursor-label"></span></div></div>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
 
 <header class="nav" id="nav">
-  <a class="brand" href="https://sectools.tw" target="_blank" rel="noopener">
+  <a class="brand" href="https://sectools.tw" target="_blank" rel="noopener" data-cursor="GO">
     <span class="brand-mark">✓</span><span>sectools<b>.tw</b></span>
   </a>
   <nav class="nav-links">
-    <a href="#seats">席次</a><a href="#map">地圖</a><a href="#list">22 縣市</a><a href="#close">激戰</a><a href="#game" class="nav-cta">🎮 遊戲</a>
+    <a href="#seats">席次</a><a href="#six">六都</a><a href="#map">地圖</a><a href="#list">22 縣市</a><a href="#close">激戰</a>
   </nav>
+  <a href="#game" class="nav-cta" data-cursor="PLAY"><span>遊戲模式</span><i>●</i></a>
 </header>
 
-<main>
+<aside class="side-index" aria-hidden="true" id="side-index">
+  <a href="#top" data-i="00">開場</a><a href="#seats" data-i="01">席次</a><a href="#six" data-i="02">六都</a><a href="#map" data-i="03">地圖</a><a href="#list" data-i="04">22 縣市</a><a href="#close" data-i="05">激戰</a><a href="#council" data-i="06">議會</a><a href="#game" data-i="07">遊戲</a>
+</aside>
+
+<main id="smooth">
   <!-- HERO -->
   <section class="hero" id="top">
-    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-gl" id="hero-gl"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-hud">
+      <div class="hud-tl mono">N 23°41′ · E 120°57′<br>LOCAL ELECTION / 地方公職人員選舉</div>
+      <div class="hud-tr mono" id="hud-hover">滑鼠移到地圖上<br>看各縣市投票率</div>
+    </div>
     <div class="hero-inner">
-      <p class="eyebrow reveal">2026.11.28 · 中華民國地方公職人員選舉</p>
-      <h1 class="hero-title">
-        <span class="line"><span class="word">九合一</span></span>
-        <span class="line"><span class="word grad">開票結果</span></span>
+      <p class="hero-kicker mono"><span class="live-dot"></span>2026 · 開票夜 · ELECTION NIGHT</p>
+      <h1 class="hero-title" aria-label="九合一 開票結果">
+        <span class="ht-line"><span class="split">九合一</span></span>
+        <span class="ht-line outline"><span class="split">開票結果</span></span>
       </h1>
-      <p class="hero-sub reveal">22 個縣市、超過 1,255 萬張縣市長選票。<br>用數據看懂這次的選擇，不吵架、只看數字。</p>
-      <div class="hero-actions reveal">
-        <a href="#map" class="btn btn-primary magnetic">看互動地圖 →</a>
-        <a href="#game" class="btn btn-ghost magnetic">玩投票率挑戰</a>
-      </div>
-      <div class="hero-kpis reveal">
-        <div><b class="count" data-to="22">0</b><span>縣市長</span></div>
-        <div><b class="count" data-to="919">0</b><span>縣市議員</span></div>
-        <div><b class="count" data-to="12556956" data-sep>0</b><span>縣市長總票數</span></div>
+      <div class="hero-bottom">
+        <p class="hero-sub split-lines">22 個縣市、1,255 萬張縣市長選票。<br>不吵架，只看數字。</p>
+        <div class="hero-kpis">
+          <div><b class="num" data-to="22">0</b><span>縣市長</span></div>
+          <div><b class="num" data-to="919">0</b><span>縣市議員</span></div>
+          <div><b class="num" data-to="12556956">0</b><span>縣市長總票數</span></div>
+        </div>
       </div>
     </div>
-    <div class="scroll-hint" aria-hidden="true"><span></span></div>
+    <div class="hero-scroll mono"><span>SCROLL</span><i></i></div>
+    <p class="hero-legend mono">柱高 ＝ 投票率</p>
   </section>
 
-  <!-- TICKER -->
-  <div class="ticker" aria-label="各縣市投票率"><div class="ticker-track" id="ticker"></div></div>
+  <!-- MARQUEE -->
+  <section class="marquee-sec" aria-hidden="true">
+    <div class="marquee m1"><div class="mq-track"><span>22 縣市長</span><em>✦</em><span>919 席議員</span><em>✦</em><span>12,556,956 票</span><em>✦</em><span>22 縣市長</span><em>✦</em><span>919 席議員</span><em>✦</em><span>12,556,956 票</span><em>✦</em></div></div>
+    <div class="marquee m2"><div class="mq-track" id="mq-turnout"></div></div>
+  </section>
 
-  <!-- SEATS -->
-  <section class="section" id="seats">
-    <div class="section-head reveal">
-      <p class="eyebrow">01 · 縣市長席次</p>
-      <h2>22 席的分布</h2>
-      <p class="muted">依各媒體開票統計整理；雲林、花蓮差距不到 400 票，將進行驗票，數字可能變動。</p>
-    </div>
-    <div class="seats-grid">
-      <div class="card glass hemi-card reveal tilt">
-        <svg id="hemicycle" viewBox="0 0 400 220" role="img" aria-label="縣市長席次半圓圖"></svg>
-        <div class="legend" id="seat-legend"></div>
+  <!-- SEATS (pinned scrollytelling) -->
+  <section class="seats" id="seats">
+    <div class="seats-pin">
+      <div class="seats-left">
+        <p class="eyebrow mono">01 / 縣市長席次</p>
+        <h2 class="display">22 席<br><em>怎麼分</em></h2>
+        <div class="seat-nums" id="seat-nums"></div>
+        <p class="muted small">雲林、花蓮差距不到 400 票將驗票，數字可能變動。</p>
       </div>
-      <div class="card glass reveal tilt">
-        <h3 class="card-title">與 2022 相比</h3>
-        <div id="compare"></div>
-        <h3 class="card-title" style="margin-top:28px">縣市長總得票</h3>
-        <div class="stack-bar" id="popular-bar"></div>
-        <div class="legend small" id="popular-legend"></div>
+      <div class="seats-right">
+        <svg id="hemicycle" viewBox="0 0 440 250" role="img" aria-label="縣市長席次半圓圖"></svg>
+        <div class="seats-compare" id="compare"></div>
       </div>
     </div>
-    <div class="six reveal" id="six"></div>
+  </section>
+
+  <!-- POPULAR VOTE -->
+  <section class="popular wrap" id="popular">
+    <p class="eyebrow mono">01b / 縣市長總得票</p>
+    <div class="pop-bar" id="popular-bar"></div>
+    <div class="pop-legend" id="popular-legend"></div>
+  </section>
+
+  <!-- SIX (horizontal) -->
+  <section class="six" id="six">
+    <div class="six-track" id="six-track">
+      <div class="six-intro">
+        <p class="eyebrow mono">02 / 六都</p>
+        <h2 class="display">六都<br><em>一字排開</em></h2>
+        <p class="muted">繼續往下滑 →</p>
+      </div>
+    </div>
   </section>
 
   <!-- MAP -->
-  <section class="section" id="map">
-    <div class="section-head reveal">
-      <p class="eyebrow">02 · 互動地圖</p>
-      <h2>點一下，看每個縣市</h2>
+  <section class="map-sec wrap" id="map">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow mono">03 / 互動地圖</p>
+        <h2 class="display">點一下<em>，看每個縣市</em></h2>
+      </div>
       <div class="seg" role="tablist" id="map-mode">
         <button class="on" data-mode="party" role="tab" aria-selected="true">當選政黨</button>
         <button data-mode="turnout" role="tab" aria-selected="false">投票率</button>
@@ -100,118 +138,117 @@
       </div>
     </div>
     <div class="map-wrap">
-      <div class="card glass map-card reveal">
+      <div class="map-card" id="map-card">
+        <div class="map-grid" aria-hidden="true"></div>
         <svg id="tw-map" role="img" aria-label="台灣各縣市開票結果地圖"></svg>
         <div class="map-scale" id="map-scale"></div>
         <div class="map-tip" id="map-tip"></div>
       </div>
-      <aside class="card glass detail reveal" id="detail" aria-live="polite"></aside>
+      <aside class="detail" id="detail" aria-live="polite"></aside>
     </div>
   </section>
 
   <!-- LIST -->
-  <section class="section" id="list">
-    <div class="section-head reveal">
-      <p class="eyebrow">03 · 全部結果</p>
-      <h2>22 縣市長，一次看完</h2>
+  <section class="list-sec wrap" id="list">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow mono">04 / 全部結果</p>
+        <h2 class="display">22 縣市<em>，一次看完</em></h2>
+      </div>
       <div class="seg" id="filter">
-        <button class="on" data-f="all">全部</button>
-        <button data-f="six">六都</button>
-        <button data-f="北">北</button><button data-f="中">中</button><button data-f="南">南</button><button data-f="東">東</button><button data-f="離島">離島</button>
-        <button data-f="pending">待驗票</button>
+        <button class="on" data-f="all">全部</button><button data-f="six">六都</button><button data-f="北">北</button><button data-f="中">中</button><button data-f="南">南</button><button data-f="東">東</button><button data-f="離島">離島</button><button data-f="pending">待驗票</button>
       </div>
     </div>
     <div class="cards" id="cards"></div>
   </section>
 
-  <!-- CLOSE RACES -->
-  <section class="section" id="close">
-    <div class="section-head reveal">
-      <p class="eyebrow">04 · 每一票都算數</p>
-      <h2>差距最小的五場</h2>
-      <p class="muted">如果你覺得自己的一票沒差——看看這些數字。</p>
+  <!-- CLOSE -->
+  <section class="close-sec" id="close">
+    <div class="close-pin">
+      <p class="eyebrow mono">05 / 每一票都算數</p>
+      <div class="close-big"><span id="close-num">0</span><small>票</small></div>
+      <p class="close-cap">雲林縣長選舉，前兩名的差距。<br><span class="muted">不到全縣選票的 0.05%。你的一票，真的有差。</span></p>
     </div>
-    <div class="close-list" id="close-list"></div>
+    <div class="wrap close-list" id="close-list"></div>
   </section>
 
   <!-- COUNCIL + TURNOUT -->
-  <section class="section" id="council">
-    <div class="seats-grid">
-      <div class="card glass reveal">
-        <p class="eyebrow">05 · 縣市議員</p>
-        <h3 class="card-title big">919 席議員</h3>
+  <section class="council wrap" id="council">
+    <div class="two">
+      <div class="panel">
+        <p class="eyebrow mono">06 / 縣市議員</p>
+        <h3 class="display sm">919 席</h3>
         <div class="waffle" id="waffle" aria-label="議員席次方格圖"></div>
-        <div class="legend small" id="council-legend"></div>
+        <div class="pop-legend sm" id="council-legend"></div>
         <p class="muted tiny">依 RTI 各縣市資料加總；「其他」含無黨籍與其他政黨。</p>
       </div>
-      <div class="card glass reveal">
-        <p class="eyebrow">06 · 投票率排行</p>
-        <h3 class="card-title big">誰最愛投票？</h3>
+      <div class="panel">
+        <p class="eyebrow mono">06b / 投票率排行</p>
+        <h3 class="display sm">誰最愛投票</h3>
         <div class="turnout-list" id="turnout-list"></div>
       </div>
     </div>
   </section>
 
   <!-- GAME -->
-  <section class="section game-section" id="game">
-    <div class="section-head reveal">
-      <p class="eyebrow">07 · GAME MODE</p>
-      <h2>選後腦力挑戰 <span style="-webkit-text-fill-color:initial">🎮</span></h2>
-      <p class="muted">不分藍綠白，只考你對台灣的了解。</p>
-      <div class="seg" id="game-tabs">
-        <button class="on" data-g="hl">投票率 高或低</button>
-        <button data-g="geo">縣市地圖快找</button>
+  <section class="game-sec" id="game">
+    <div class="game-bg" aria-hidden="true"><span>GAME</span><span>MODE</span></div>
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <p class="eyebrow mono">07 / GAME MODE</p>
+          <h2 class="display">選後<em>腦力挑戰</em></h2>
+          <p class="muted">不分藍綠白，只考你對台灣的了解。</p>
+        </div>
+        <div class="seg" id="game-tabs">
+          <button class="on" data-g="hl">投票率 高或低</button>
+          <button data-g="geo">縣市地圖快找</button>
+        </div>
       </div>
-    </div>
 
-    <div class="game card glass reveal" id="game-hl">
-      <div class="game-hud"><span>連勝 <b id="hl-streak">0</b></span><span>最佳 <b id="hl-best">0</b></span></div>
-      <div class="hl-arena">
-        <div class="hl-card" id="hl-a"></div>
-        <div class="hl-vs">VS</div>
-        <div class="hl-card mystery" id="hl-b"></div>
+      <div class="game" id="game-hl">
+        <div class="game-hud mono"><span>STREAK <b id="hl-streak">0</b></span><span>BEST <b id="hl-best">0</b></span></div>
+        <div class="hl-arena">
+          <div class="hl-card" id="hl-a"></div>
+          <div class="hl-vs mono">VS</div>
+          <div class="hl-card mystery" id="hl-b"></div>
+        </div>
+        <div class="hl-actions" id="hl-actions">
+          <button class="btn btn-primary" data-guess="higher" data-cursor="↑">▲ 比較高</button>
+          <button class="btn btn-ghost" data-guess="lower" data-cursor="↓">▼ 比較低</button>
+        </div>
+        <div class="game-over" id="hl-over" hidden></div>
       </div>
-      <div class="hl-actions" id="hl-actions">
-        <button class="btn btn-primary" data-guess="higher">▲ 比較高</button>
-        <button class="btn btn-ghost" data-guess="lower">▼ 比較低</button>
-      </div>
-      <div class="game-over" id="hl-over" hidden></div>
-    </div>
 
-    <div class="game card glass" id="game-geo" hidden>
-      <div class="game-hud"><span>第 <b id="geo-round">1</b>/10 題</span><span>分數 <b id="geo-score">0</b></span><span>⏱ <b id="geo-time">0.0</b>s</span></div>
-      <p class="geo-prompt" id="geo-prompt">按「開始」挑戰：在地圖上找到指定縣市</p>
-      <div class="geo-stage">
-        <svg id="geo-map" role="img" aria-label="縣市地圖遊戲"></svg>
+      <div class="game" id="game-geo" hidden>
+        <div class="game-hud mono"><span>ROUND <b id="geo-round">1</b>/10</span><span>SCORE <b id="geo-score">0</b></span><span>TIME <b id="geo-time">0.0</b>s</span></div>
+        <p class="geo-prompt" id="geo-prompt">按「開始」挑戰：在地圖上找到指定縣市</p>
+        <div class="geo-stage"><svg id="geo-map" role="img" aria-label="縣市地圖遊戲"></svg></div>
+        <div class="hl-actions"><button class="btn btn-primary" id="geo-start" data-cursor="GO">開始挑戰</button></div>
+        <div class="game-over" id="geo-over" hidden></div>
       </div>
-      <div class="hl-actions"><button class="btn btn-primary" id="geo-start">開始挑戰</button></div>
-      <div class="game-over" id="geo-over" hidden></div>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section class="section about" id="about">
-    <div class="card glass reveal">
-      <h3 class="card-title">關於資料</h3>
-      <ul class="src">
-        <li>本站為<strong>非官方</strong>整理，數字來自 <a href="https://election2026.rti.org.tw/en/results.html" target="_blank" rel="noopener">中央廣播電臺</a>、<a href="https://www.cna.com.tw/news/aipl/202611285005.aspx" target="_blank" rel="noopener">中央社</a>、<a href="https://mrmad.com.tw/2026-taiwan-local-election-results" target="_blank" rel="noopener">瘋先生</a> 之開票統計（整理於 2026-11-29）。</li>
-        <li>正式當選結果以 <a href="https://www.cec.gov.tw/" target="_blank" rel="noopener">中央選舉委員會</a> 2026-12-04 公告為準。雲林縣、花蓮縣差距極小，將進行驗票。</li>
-        <li>政黨色彩僅依各黨慣用代表色呈現，本站不代表任何政治立場，也不做任何候選人或政黨評論。</li>
-        <li>地圖圖資：<a href="https://github.com/dkaoster/taiwan-atlas" target="_blank" rel="noopener">taiwan-atlas</a>（政府資料開放授權）。</li>
-      </ul>
-    </div>
+  <section class="about wrap" id="about">
+    <h3 class="mono eyebrow">關於資料</h3>
+    <ul class="src">
+      <li>本站為<strong>非官方</strong>整理，數字來自 <a href="https://election2026.rti.org.tw/en/results.html" target="_blank" rel="noopener">中央廣播電臺</a>、<a href="https://www.cna.com.tw/news/aipl/202611285005.aspx" target="_blank" rel="noopener">中央社</a>、<a href="https://mrmad.com.tw/2026-taiwan-local-election-results" target="_blank" rel="noopener">瘋先生</a> 之開票統計（整理於 2026-11-29）。</li>
+      <li>正式當選結果以 <a href="https://www.cec.gov.tw/" target="_blank" rel="noopener">中央選舉委員會</a> 2026-12-04 公告為準。雲林縣、花蓮縣差距極小，將進行驗票。</li>
+      <li>政黨色彩僅依各黨慣用代表色呈現，本站不代表任何政治立場，也不做任何候選人或政黨評論。</li>
+      <li>地圖圖資：<a href="https://github.com/dkaoster/taiwan-atlas" target="_blank" rel="noopener">taiwan-atlas</a>（政府資料開放授權）。</li>
+    </ul>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="footer-cta reveal">
-    <p>喜歡這個頁面？</p>
-    <a class="big-link magnetic" href="https://sectools.tw" target="_blank" rel="noopener">sectools<b>.tw</b> ↗</a>
-    <p class="muted">更多實用工具與資安小知識，都在 sectools.tw</p>
-  </div>
-  <div class="footer-row">
-    <span>© 2026 sectools.tw · 非官方開票資訊整理</span>
-    <button class="share-btn" id="share">分享這頁 ↗</button>
+<footer class="footer" id="footer">
+  <p class="mono eyebrow">MADE BY</p>
+  <a class="big-link" href="https://sectools.tw" target="_blank" rel="noopener" data-cursor="GO" id="big-link"><span class="split">sectools</span><b class="split">.tw</b></a>
+  <p class="muted">更多實用工具與資安小知識，都在 sectools.tw</p>
+  <div class="footer-row mono">
+    <span>© 2026 SECTOOLS.TW · 非官方開票資訊整理</span>
+    <button class="share-btn" id="share" data-cursor="SHARE">分享這頁 ↗</button>
   </div>
 </footer>
 
@@ -219,8 +256,13 @@
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
 <script src="js/game.js"></script>
+<script type="module" src="js/hero3d.js"></script>
 </body>
 </html>

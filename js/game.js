@@ -11,7 +11,7 @@
 
   const confetti = (x = innerWidth / 2, y = innerHeight / 2, n = 40) => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const colors = ['#e8ff6b', '#4de1ff', '#8b7bff', '#ffffff', '#ff8ad8'];
+    const colors = ['#d4ff3a', '#39e6ff', '#7b61ff', '#ffffff', '#ff4d8d'];
     for (let i = 0; i < n; i++) {
       const el = document.createElement('i'); el.className = 'confetti'; el.style.background = rand(colors);
       el.style.left = x + 'px'; el.style.top = y + 'px'; document.body.appendChild(el);
@@ -30,7 +30,8 @@
     $$('#game-tabs button').forEach(x => x.classList.toggle('on', x === b));
     $('#game-hl').hidden = b.dataset.g !== 'hl';
     $('#game-geo').hidden = b.dataset.g !== 'geo';
-    $('#game-hl').classList.add('in'); $('#game-geo').classList.add('in');
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+    if (window.gsap) gsap.from(b.dataset.g === 'hl' ? '#game-hl' : '#game-geo', { opacity: 0, y: 30, duration: .6, ease: 'expo.out' });
   });
 
   const rankFor = (score, tiers) => tiers.find(([min]) => score >= min)[1];
