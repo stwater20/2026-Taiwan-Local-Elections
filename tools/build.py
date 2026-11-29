@@ -9,8 +9,8 @@ import json, os, re, html
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = 'https://stwater20.github.io/2026-Taiwan-Local-Elections/'
-SECTOOLS = 'https://sectools.tw/?utm_source=election2026&amp;utm_medium=referral&amp;utm_campaign=footer'
+BASE = 'https://election.sectools.tw/'
+SECTOOLS = 'https://sectools.tw/'
 D = json.load(open(os.path.join(ROOT, 'data/results.json'), encoding='utf-8'))
 P, R, S = D['parties'], D['results'], D['summary']
 SIX = ['A', 'F', 'H', 'B', 'D', 'E']

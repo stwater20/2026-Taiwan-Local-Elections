@@ -1,7 +1,7 @@
 # 2026 九合一選舉結果
 
-線上看：https://stwater20.github.io/2026-Taiwan-Local-Elections/
-English: https://stwater20.github.io/2026-Taiwan-Local-Elections/en/
+線上看：https://election.sectools.tw/
+English: https://election.sectools.tw/en/
 
 22 縣市長得票、六都結果、投票率、差距最小的選區、議員席次、互動地圖與兩個小遊戲。淺色為預設，可切換深色。
 
