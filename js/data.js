@@ -3,10 +3,10 @@
  * 正式結果以中央選舉委員會 2026-12-04 公告為準。
  */
 window.PARTIES = {
-  KMT: { name: '中國國民黨', short: '國民黨', color: '#3b6fe0' },
-  DPP: { name: '民主進步黨', short: '民進黨', color: '#1aa260' },
-  TPP: { name: '台灣民眾黨', short: '民眾黨', color: '#22b8c4' },
-  IND: { name: '無黨籍', short: '無黨籍', color: '#9a9aae' }
+  KMT: { name: '中國國民黨', short: '國民黨', color: '#4c70d4' },
+  DPP: { name: '民主進步黨', short: '民進黨', color: '#2f9a66' },
+  TPP: { name: '台灣民眾黨', short: '民眾黨', color: '#3ea8ae' },
+  IND: { name: '無黨籍', short: '無黨籍', color: '#a39d92' }
 };
 
 // id 對應地圖 COUNTYID

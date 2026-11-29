@@ -83,7 +83,7 @@ function init() {
       void main(){
         float d = length(gl_PointCoord - .5); if (d > .5) discard;
         float a = smoothstep(.5, .0, d);
-        vec3 low = vec3(.29, .20, 1.0), mid = vec3(.22, .90, 1.0), high = vec3(.83, 1.0, .23);
+        vec3 low = vec3(.20, .25, .45), mid = vec3(.80, .76, .70), high = vec3(.90, .30, .19);
         vec3 c = vAbs < .5 ? mix(low, mid, vAbs * 2.) : mix(mid, high, (vAbs - .5) * 2.);
         c = mix(c, vec3(1.), vHot * .28);
         gl_FragColor = vec4(c, a * vA * (.22 + .78 * vTop) * (.55 + vAbs * .6) * (1. - vHot * .35));
@@ -95,19 +95,19 @@ function init() {
   const fp = [];
   for (let x = -14; x <= 14; x += .5) for (let z = -12; z <= 12; z += .5) fp.push(x, -.02, z);
   const floorGeo = new THREE.BufferGeometry(); floorGeo.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3));
-  const floor = new THREE.Points(floorGeo, new THREE.PointsMaterial({ color: 0x3a3560, size: 1.6 * dpr, sizeAttenuation: false, transparent: true, opacity: .55, depthWrite: false }));
+  const floor = new THREE.Points(floorGeo, new THREE.PointsMaterial({ color: 0x2c2b3a, size: 1.6 * dpr, sizeAttenuation: false, transparent: true, opacity: .55, depthWrite: false }));
 
   /* ---------- scene ---------- */
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x050507, .045);
+  scene.fog = new THREE.FogExp2(0x0e0d11, .045);
   const camera = new THREE.PerspectiveCamera(mobile ? 50 : 38, 1, .1, 200);
   const group = new THREE.Group(); group.add(points); group.add(floor); scene.add(group);
   const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(dpr); renderer.setClearColor(0x050507, 0);
+  renderer.setPixelRatio(dpr); renderer.setClearColor(0x0e0d11, 0);
   wrap.appendChild(renderer.domElement);
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), mobile ? .7 : 1.0, .6, .05);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), mobile ? .45 : .55, .5, .22);
   composer.addPass(bloom); composer.addPass(new OutputPass());
 
   const cam = { y: mobile ? 15 : 12, z: mobile ? 13 : 13.5, ry: 0, gx: mobile ? 0 : 3.4, gz: mobile ? -2 : 0 };
@@ -155,7 +155,7 @@ function init() {
   if (APP.ready) start(); else addEventListener('app:ready', start, { once: true });
   if (window.gsap && window.ScrollTrigger) {
     gsap.to(cam, { y: mobile ? 6 : 4.2, z: mobile ? 15 : 13, ry: .9, gx: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 1 } });
-    gsap.to(bloom, { strength: 2.2, ease: 'none', scrollTrigger: { trigger: hero, start: 'center top', end: 'bottom top', scrub: 1 } });
+    gsap.to(bloom, { strength: 1.3, ease: 'none', scrollTrigger: { trigger: hero, start: 'center top', end: 'bottom top', scrub: 1 } });
   }
 
   let visible = true;

@@ -11,7 +11,7 @@
 
   const confetti = (x = innerWidth / 2, y = innerHeight / 2, n = 40) => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const colors = ['#d4ff3a', '#39e6ff', '#7b61ff', '#ffffff', '#ff4d8d'];
+    const colors = ['#e04a30', '#ece5d8', '#f0a48c', '#a8b8c8', '#34406b'];
     for (let i = 0; i < n; i++) {
       const el = document.createElement('i'); el.className = 'confetti'; el.style.background = rand(colors);
       el.style.left = x + 'px'; el.style.top = y + 'px'; document.body.appendChild(el);

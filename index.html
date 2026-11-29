@@ -6,7 +6,7 @@
 <title>2026 九合一選舉開票結果｜22 縣市長當選名單・3D 互動地圖・小遊戲 | sectools.tw</title>
 <meta name="description" content="2026 九合一地方選舉開票結果一次看：22 縣市長得票數、得票率、投票率 3D 互動地圖、六都結果、議員席次，還有投票率猜猜看與縣市地圖挑戰小遊戲。由 sectools.tw 製作。">
 <meta name="keywords" content="2026九合一,2026地方選舉,選舉結果,開票結果,縣市長當選名單,六都,投票率,sectools.tw">
-<meta name="theme-color" content="#050507">
+<meta name="theme-color" content="#0e0d11">
 <link rel="canonical" href="https://stwater20.github.io/2026-Taiwan-Local-Elections/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2026 九合一開票夜 · 3D 互動地圖 + 小遊戲">
@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://stwater20.github.io/2026-Taiwan-Local-Elections/">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050507'/%3E%3Cpath d='M18 33l9 9 19-21' stroke='%23d4ff3a' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0d11'/%3E%3Cpath d='M18 33l9 9 19-21' stroke='%23e04a30' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -33,6 +33,12 @@
 <div class="loader" id="loader" aria-hidden="true">
   <div class="loader-top"><span>ELECTION NIGHT</span><span>2026.11.28</span></div>
   <div class="loader-tally" id="tally"></div>
+  <div class="stamp" id="stamp">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1"/></feComponentTransfer></filter></defs>
+      <g filter="url(#ink)"><circle cx="60" cy="60" r="50" fill="none" stroke="#e04a30" stroke-width="8"/><path d="M58 22 V98 M58 50 Q74 54 84 66" fill="none" stroke="#e04a30" stroke-width="10" stroke-linecap="round"/></g>
+    </svg>
+  </div>
   <div class="loader-count"><span id="load-num">000</span><small>%</small></div>
   <div class="loader-label">開票中<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>
   <div class="loader-bar"><i id="load-bar"></i></div>

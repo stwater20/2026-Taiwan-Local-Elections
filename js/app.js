@@ -127,7 +127,12 @@
       window.APP.ready = true;
       if (!hasGsap) { $('#loader').remove(); return; }
       const tl = gsap.timeline();
-      tl.to('#loader', { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' })
+      // 圈選章蓋下 → 紙面震動 → 揭幕
+      tl.to('#stamp', { opacity: .92, scale: 1, duration: .32, ease: 'power4.in' })
+        .to('#loader', { x: 4, y: -3, duration: .05, yoyo: true, repeat: 3, ease: 'none' })
+        .to('#loader', { x: 0, y: 0, duration: .05 })
+        .to({}, { duration: .45 })
+        .to('#loader', { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' })
         .set('#loader', { display: 'none' })
         .from('.hero-title .ch', { yPercent: 120, rotate: 8, duration: 1.3, stagger: .05, ease: 'expo.out' }, '-=.55')
         .from('.hero-kicker, .hero-sub, .hero-hud, .hero-scroll, .nav', { opacity: 0, y: 20, duration: 1, stagger: .08, ease: 'expo.out' }, '-=1')
@@ -186,7 +191,7 @@
     order.forEach(p => { for (let i = 0; i < S.seats2026[p]; i++) seq.push(p); });
     svg.innerHTML = `<defs><filter id="gl"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
       pts.map((p, i) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="15" fill="${col(seq[i])}" filter="url(#gl)" data-p="${seq[i]}"/>`).join('') +
-      `<text x="220" y="212" text-anchor="middle" fill="#f4f1ea" font-size="58" class="hemi-num" id="hemi-n">22</text><text x="220" y="236" text-anchor="middle" fill="#7f7d88" font-size="12" font-family="JetBrains Mono">SEATS</text>`;
+      `<text x="220" y="212" text-anchor="middle" fill="#ece5d8" font-size="58" class="hemi-num" id="hemi-n">22</text><text x="220" y="236" text-anchor="middle" fill="#8b857a" font-size="12" font-family="JetBrains Mono">SEATS</text>`;
     const ps = ['KMT', 'DPP', 'IND', 'TPP'];
     $('#seat-nums').innerHTML = ps.map(p => `<div class="seat-num"><b data-to="${S.seats2026[p]}">0</b><span><i style="background:${col(p)}"></i>${P[p].short}</span></div>`).join('');
     $('#compare').innerHTML = ps.map(p => `<div class="cmp-row"><span>${P[p].short}</span>
@@ -345,7 +350,7 @@
 
   /* ---------- council waffle ---------- */
   (() => {
-    const c = S.council, parts = [['KMT', c.KMT, col('KMT')], ['DPP', c.DPP, col('DPP')], ['OTHER', c.OTHER, '#55545f']];
+    const c = S.council, parts = [['KMT', c.KMT, col('KMT')], ['DPP', c.DPP, col('DPP')], ['OTHER', c.OTHER, '#4a4750']];
     const w = $('#waffle'); let html = '';
     parts.forEach(([, n, color]) => { for (let i = 0; i < n; i++) html += `<i data-c="${color}"></i>`; });
     w.innerHTML = html;
@@ -411,12 +416,12 @@
   let mapMode = 'party';
   const tRange = [Math.min(...R.map(r => r.turnout)), Math.max(...R.map(r => r.turnout))];
   const fillFor = r => {
-    if (mapMode === 'turnout') return d3.interpolateRgb('#1c1a33', '#d4ff3a')((r.turnout - tRange[0]) / (tRange[1] - tRange[0]));
-    if (mapMode === 'margin') return d3.interpolateRgb('#ff4d8d', '#1c1a33')(Math.min(1, r.gapP / 30));
+    if (mapMode === 'turnout') return d3.interpolateRgbBasis(['#1f1e27', '#3a4570', '#ece5d8'])((r.turnout - tRange[0]) / (tRange[1] - tRange[0]));
+    if (mapMode === 'margin') return d3.interpolateRgb('#e04a30', '#1f1e27')(Math.min(1, r.gapP / 30));
     return col(r.w[2]);
   };
-  const scaleHTML = () => mapMode === 'turnout' ? `<span>${tRange[0]}%</span><span class="ramp" style="background:linear-gradient(90deg,#1c1a33,#d4ff3a)"></span><span>${tRange[1]}%</span>`
-    : mapMode === 'margin' ? `<span>差距小</span><span class="ramp" style="background:linear-gradient(90deg,#ff4d8d,#1c1a33)"></span><span>差距 30%+</span>`
+  const scaleHTML = () => mapMode === 'turnout' ? `<span>${tRange[0]}%</span><span class="ramp" style="background:linear-gradient(90deg,#1f1e27,#3a4570,#ece5d8)"></span><span>${tRange[1]}%</span>`
+    : mapMode === 'margin' ? `<span>差距小</span><span class="ramp" style="background:linear-gradient(90deg,#e04a30,#1f1e27)"></span><span>差距 30%+</span>`
     : Object.keys(S.seats2026).filter(p => S.seats2026[p]).map(p => `<span style="display:inline-flex;gap:6px;align-items:center"><i style="width:9px;height:9px;border-radius:50%;background:${col(p)};display:inline-block"></i>${P[p].short}</span>`).join('') + '<span>· 虛線＝待驗票</span>';
   const paint = () => { $$('#tw-map .county').forEach((p, i) => { const r = byId[p.dataset.id]; if (r) { p.style.transitionDelay = `${i * 25}ms`; p.style.fill = fillFor(r); } }); $('#map-scale').innerHTML = scaleHTML(); };
 
