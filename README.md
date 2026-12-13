@@ -27,6 +27,7 @@ python3 tools/build.py
 - 非官方整理，數字取自中央廣播電臺、中央社、瘋先生之開票統計（2026-11-29）。
 - 一切選舉結果以中央選舉委員會公告及法院判決為準。雲林縣、花蓮縣差距極小，依《公職人員選舉罷免法》第 69 條可聲請重新計票。
 - 本站不代表任何政黨或候選人。政黨顏色僅依慣用代表色呈現。
+- 本站整理之開票數據以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant) 授權釋出，轉載請註明出處 election.sectools.tw。
 - 地圖圖資：[taiwan-atlas](https://github.com/dkaoster/taiwan-atlas)（政府資料開放授權）。
 
 Made by [sectools.tw](https://sectools.tw)

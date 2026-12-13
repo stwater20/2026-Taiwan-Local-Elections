@@ -140,7 +140,7 @@ index_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'WebSite', 'name': '2026 九合一開票結果', 'url': BASE, 'inLanguage': 'zh-Hant-TW', 'publisher': publisher},
     {'@type': 'Dataset', 'name': '2026 台灣九合一地方選舉 縣市長開票結果（非官方整理）', 'url': BASE,
      'description': '2026 年 11 月 28 日台灣九合一地方選舉，22 個直轄市長及縣市長選舉的候選人得票數、得票率、當選人與各縣市投票率，數字整理自開票當晚中央廣播電臺、中央社等媒體統計（非官方）。正式結果以中央選舉委員會公告為準。',
-     'temporalCoverage': '2026-11-28', 'spatialCoverage': 'Taiwan', 'isAccessibleForFree': True, 'creator': publisher, 'dateModified': TODAY},
+     'temporalCoverage': '2026-11-28', 'spatialCoverage': 'Taiwan', 'isAccessibleForFree': True, 'license': 'https://creativecommons.org/licenses/by/4.0/', 'creator': publisher, 'dateModified': TODAY},
     {'@type': 'ItemList', 'name': '2026 縣市長選舉結果', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'url': BASE + r['slug'] + '/', 'name': f'2026 {r["title"]}選舉結果'} for i, r in enumerate(R)]},
     faq_ld(FAQ)]}
