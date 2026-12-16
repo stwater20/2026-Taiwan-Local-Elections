@@ -76,6 +76,7 @@ def nav(prefix, lang='zh'):
 </header>'''
 
 SUPPORT_STYLE = """<style>
+@media (max-width: 360px) { .county-stats { grid-template-columns: 1fr; } .county-grid .panel { padding: 12px; } }
 /* Buy Me a Coffee */
 .st-support { display: flex; justify-content: center; align-items: center; box-sizing: border-box; width: 100%; padding: 16px 12px; }
 a.st-coffee {
