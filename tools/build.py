@@ -75,6 +75,23 @@ def nav(prefix, lang='zh'):
   <div class="nav-right">{other}<button class="theme-btn" type="button" aria-label="{'切換深色／淺色模式' if lang == 'zh' else 'Toggle dark mode'}">{SUN}</button>{cta}</div>
 </header>'''
 
+SUPPORT_STYLE = """<style>
+/* Buy Me a Coffee */
+.st-support { display: flex; justify-content: center; align-items: center; box-sizing: border-box; width: 100%; padding: 16px 12px; }
+a.st-coffee {
+  display: inline-flex; align-items: center; justify-content: center;
+  box-sizing: border-box; max-width: 100%; width: fit-content; min-height: 44px;
+  padding: 10px 18px; gap: 8px; border: 0; border-radius: 24px;
+  background: #ffdd00; color: #202419; text-decoration: none; text-transform: none;
+  font: 700 15px/1.4 system-ui, sans-serif; letter-spacing: normal; white-space: nowrap;
+}
+a.st-coffee svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; }
+a.st-coffee span { font: inherit; color: inherit; letter-spacing: inherit; }
+a.st-coffee:hover { background: #ffcf00; color: #202419; text-decoration: underline; text-underline-offset: 3px; }
+a.st-coffee:focus-visible { outline: 3px solid #356c76; outline-offset: 4px; }
+@media print { .st-support, a.st-coffee { display: none; } }
+</style>"""
+
 def head(title, desc, url, prefix, lang='zh-Hant-TW', og_type='article', ld=None, alt=None):
     alt_links = ''.join(f'<link rel="alternate" hreflang="{h}" href="{u}">' for h, u in (alt or []))
     return f'''<!doctype html>
@@ -97,7 +114,7 @@ def head(title, desc, url, prefix, lang='zh-Hant-TW', og_type='article', ld=None
 <link rel="stylesheet" href="{prefix}css/style.css">
 <script src="{prefix}js/theme.js"></script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-</head>'''
+{SUPPORT_STYLE if lang == 'en' else ''}</head>'''
 
 publisher = {'@type': 'Organization', 'name': 'sectools.tw', 'url': 'https://sectools.tw/'}
 by_t = sorted(R, key=lambda r: -r['turnout'])
@@ -288,6 +305,7 @@ def en_page():
   </section>
   <div class="disclaimer block"><h3>Disclaimer</h3><p>This is an unofficial, non-partisan compilation of vote counts reported by Radio Taiwan International, the Central News Agency and Mr.Mad on {S["updated"]}. Figures may differ from final results. Only the Central Election Commission's announcement and any court rulings are authoritative. Party colours follow common convention and imply no endorsement.</p></div>
 </main>
+<div class="st-support"><a class="st-coffee" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener noreferrer" title="Buy Me a Coffee"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 5V3m4 2V2m4 3V3"/></svg><span>Buy me a coffee</span></a></div>
 {footer('../', 'en')}
 </body>
 </html>
