@@ -55,6 +55,7 @@ def faq_ld(items):
     return {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in items]}
 
 def footer(prefix, lang='zh'):
+    support = '<div class="st-support"><a class="st-coffee" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener noreferrer" title="Buy Me a Coffee"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 5V3m4 2V2m4 3V3"/></svg><span>Buy me a coffee</span></a></div>' if lang == 'en' else ''
     note = '更多實用工具與資安小知識，都在 sectools.tw' if lang == 'zh' else 'More handy tools and security notes at sectools.tw'
     left = '© 2026 sectools.tw・非官方開票資訊整理' if lang == 'zh' else '© 2026 sectools.tw · Unofficial compilation of vote counts'
     back = '回首頁' if lang == 'zh' else '中文版'
@@ -63,7 +64,7 @@ def footer(prefix, lang='zh'):
   <a class="big-link" href="{SECTOOLS}" target="_blank" rel="noopener" id="big-link"><span>sectools</span><b>.tw</b></a>
   <p class="muted">{note}</p>
   <div class="footer-row"><span>{left}</span><a href="{prefix}" class="share-btn">{back}</a></div>
-</footer>'''
+{support}</footer>'''
 
 def nav(prefix, lang='zh'):
     other = f'<a class="lang" href="{prefix}en/" hreflang="en" lang="en">EN</a>' if lang == 'zh' else f'<a class="lang" href="{prefix}" hreflang="zh-Hant-TW" lang="zh-Hant-TW">中文</a>'
@@ -78,18 +79,18 @@ def nav(prefix, lang='zh'):
 SUPPORT_STYLE = """<style>
 @media (max-width: 360px) { .county-stats { grid-template-columns: 1fr; } .county-grid .panel { padding: 12px; } }
 /* Buy Me a Coffee */
-.st-support { display: flex; justify-content: center; align-items: center; box-sizing: border-box; width: 100%; padding: 16px 12px; }
-a.st-coffee {
+.st-support { display: flex; justify-content: center; align-items: center; box-sizing: border-box; width: 100%; padding: 16px 0 0; }
+.st-support a.st-coffee {
   display: inline-flex; align-items: center; justify-content: center;
   box-sizing: border-box; max-width: 100%; width: fit-content; min-height: 44px;
   padding: 10px 18px; gap: 8px; border: 0; border-radius: 24px;
   background: #ffdd00; color: #202419; text-decoration: none; text-transform: none;
   font: 700 15px/1.4 system-ui, sans-serif; letter-spacing: normal; white-space: nowrap;
 }
-a.st-coffee svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; }
-a.st-coffee span { font: inherit; color: inherit; letter-spacing: inherit; }
-a.st-coffee:hover { background: #ffcf00; color: #202419; text-decoration: underline; text-underline-offset: 3px; }
-a.st-coffee:focus-visible { outline: 3px solid #356c76; outline-offset: 4px; }
+.st-support a.st-coffee svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; }
+.st-support a.st-coffee span { font: inherit; color: inherit; letter-spacing: inherit; }
+.st-support a.st-coffee:hover { background: #ffcf00; color: #202419; text-decoration: underline; text-underline-offset: 3px; }
+.st-support a.st-coffee:focus-visible { outline: 3px solid #356c76; outline-offset: 4px; }
 @media print { .st-support, a.st-coffee { display: none; } }
 </style>"""
 
@@ -306,7 +307,6 @@ def en_page():
   </section>
   <div class="disclaimer block"><h3>Disclaimer</h3><p>This is an unofficial, non-partisan compilation of vote counts reported by Radio Taiwan International, the Central News Agency and Mr.Mad on {S["updated"]}. Figures may differ from final results. Only the Central Election Commission's announcement and any court rulings are authoritative. Party colours follow common convention and imply no endorsement.</p></div>
 </main>
-<div class="st-support"><a class="st-coffee" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener noreferrer" title="Buy Me a Coffee"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 5V3m4 2V2m4 3V3"/></svg><span>Buy me a coffee</span></a></div>
 {footer('../', 'en')}
 </body>
 </html>
