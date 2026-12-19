@@ -55,7 +55,7 @@ def faq_ld(items):
     return {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in items]}
 
 def footer(prefix, lang='zh'):
-    support = '<div class="st-support"><a class="st-coffee" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener noreferrer" title="Buy Me a Coffee"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 5V3m4 2V2m4 3V3"/></svg><span>Buy me a coffee</span></a></div>' if lang == 'en' else ''
+    support = '<div class="st-support"><a class="st-coffee" href="https://ko-fi.com/stwater20" target="_blank" rel="noopener noreferrer" title="Ko-fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 5V3m4 2V2m4 3V3"/></svg><span>Support on Ko-fi</span></a></div>' if lang == 'en' else ''
     note = '更多實用工具與資安小知識，都在 sectools.tw' if lang == 'zh' else 'More handy tools and security notes at sectools.tw'
     left = '© 2026 sectools.tw・非官方開票資訊整理' if lang == 'zh' else '© 2026 sectools.tw · Unofficial compilation of vote counts'
     back = '回首頁' if lang == 'zh' else '中文版'
@@ -78,7 +78,7 @@ def nav(prefix, lang='zh'):
 
 SUPPORT_STYLE = """<style>
 @media (max-width: 360px) { .county-stats { grid-template-columns: 1fr; } .county-grid .panel { padding: 12px; } }
-/* Buy Me a Coffee */
+/* Ko-fi */
 .st-support { display: flex; justify-content: center; align-items: center; box-sizing: border-box; width: 100%; padding: 16px 0 0; }
 .st-support a.st-coffee {
   display: inline-flex; align-items: center; justify-content: center;
